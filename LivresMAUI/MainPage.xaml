@@ -1,0 +1,53 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:converters="clr-namespace:LivresMAUI.Converters"
+             x:Class="LivresMAUI.MainPage"
+             Title="Livres recommandes">
+
+    <ContentPage.Resources>
+        <ResourceDictionary>
+            <converters:GenreToColorConverter x:Key="GenreToColorConverter"/>
+        </ResourceDictionary>
+    </ContentPage.Resources>
+
+    <Grid RowDefinitions="Auto,*" Padding="16">
+        <Border Grid.Row="0" Stroke="#D1D5DB" StrokeShape="RoundRectangle 10" Padding="12" Margin="0,0,0,10" BackgroundColor="#F8FAFC">
+            <Grid ColumnDefinitions="*,Auto">
+                <Label Text="Afficher uniquement les livres lus" VerticalOptions="Center" FontAttributes="Bold" TextColor="#1F2937"/>
+                <Switch Grid.Column="1" IsToggled="{Binding AfficherLusSeulement}"/>
+            </Grid>
+        </Border>
+
+        <CollectionView Grid.Row="1" ItemsSource="{Binding LivresFiltres}" SelectionMode="None">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Border Stroke="#CBD5E1" StrokeShape="RoundRectangle 10" Padding="12" Margin="0,0,0,10" BackgroundColor="White">
+                        <Grid ColumnDefinitions="*,Auto">
+                            <VerticalStackLayout Spacing="4">
+                                <Label Text="{Binding Titre}" FontAttributes="Bold" FontSize="18" TextColor="#111827"/>
+                                <Label Text="{Binding Auteur}" FontAttributes="Italic" FontSize="14" TextColor="#4B5563"/>
+                            </VerticalStackLayout>
+
+                            <VerticalStackLayout Grid.Column="1" HorizontalOptions="End" Spacing="6">
+                                <Label Text="{Binding Genre}"
+                                       BackgroundColor="{Binding Genre, Converter={StaticResource GenreToColorConverter}}"
+                                       TextColor="White"
+                                       Padding="10,4"
+                                       HorizontalOptions="End"/>
+                                <Label Text="{Binding Lu, StringFormat='Lu: {0}'}" FontSize="12" HorizontalOptions="End" TextColor="#374151"/>
+                            </VerticalStackLayout>
+                        </Grid>
+
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer
+                                Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.LivreTappedCommand}"
+                                CommandParameter="{Binding .}"/>
+                        </Border.GestureRecognizers>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </Grid>
+
+</ContentPage>
